@@ -1,1 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Study HQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tx: #fff;
+      --mu: rgba(235, 235, 245, .6);
+      --bd: rgba(255, 255, 255, .08);
+      --blue: #0A84FF;
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    html {
+      background: #000;
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+      color: var(--tx);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Subtle radial ambient top glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(760px 440px at 50% -12%, rgba(255, 255, 255, .09), transparent 70%);
+    }
 
+    /* Floating glassmorphic pill navigation dock */
+    nav {
+      position: fixed;
+      z-index: 9;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .07);
+      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      backdrop-filter: blur(40px) saturate(180%);
+      border: 1px solid var(--bd);
+      border-top-color: rgba(255, 255, 255, .28);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .1);
+    }
+    .logo {
+      display: none;
+    }
+    nav button {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      color: rgba(255, 255, 255, .62);
+      cursor: pointer;
+      transition: transform .2s cubic-bezier(.2, .8, .2, 1), background .2s, color .2s;
+    }
+    nav button:hover {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+    }
+    nav button:active {
+      transform: scale(.9);
+    }
+    nav button.on {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(10, 132, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
+    }
+    nav svg {
+      width: 23px;
+      height: 23px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Main content area */
+    main {
+      max-width: 1040px;
+      margin-left: 96px;
+      padding: 32px 28px 48px;
+    }
+    h1 {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin: 0 0 4px;
+    }
+    h2 {
+      font-size: 15px;
+      margin: 30px 0 10px;
+      font-weight: 600;
+      color: var(--mu);
+    }
+    .hero {
+      padding: 0 0 4px;
+    }
+
+    /* Responsive Grid & Frosted Glass Cards */
+    .g {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    }
+    .card {
+      background: rgba(255, 255, 255, .04);
+      -webkit-backdrop-filter: blur(40px) saturate(160%);
+      backdrop-filter: blur(40px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-top-color: rgba(255, 255, 255, .2);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 12px 32px -14px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+    }
+    .card[data-a] {
+      cursor: pointer;
+      transition: transform .2s cubic-bezier(.2, .8, .2, 1);
+    }
+    .card[data-a]:active {
+      transform: scale(.98);
+    }
+    .n {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+    .mu {
+      color: var(--mu);
+      font-size: 14px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* Subject SVG Progress Rings */
+    .sub {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .sub b {
+      color: var(--c);
+    }
+    .ring {
+      width: 72px;
+      height: 72px;
+      flex: none;
+    }
+    .ring circle {
+      fill: none;
+      stroke-width: 6;
+      transform: rotate(-90deg);
+      transform-origin: 32px 32px;
+    }
+    .rt {
+      stroke: rgba(255, 255, 255, .08);
+    }
+    .rf {
+      stroke-linecap: round;
+      transition: stroke-dasharray .4s cubic-bezier(.2, .8, .2, 1);
+    }
+    .ring text {
+      fill: #fff;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* Progress Bars & Steppers */
+    .bar {
+      height: 6px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .08);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #0A84FF, #64D2FF);
+      box-shadow: 0 0 12px rgba(10, 132, 255, .6);
+      transition: width .4s cubic-bezier(.2, .8, .2, 1);
+    }
+    .step {
+      display: inline-flex;
+      margin-top: 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .07);
+      border-top: 1px solid rgba(255, 255, 255, .2);
+      overflow: hidden;
+    }
+    .step button {
+      width: 44px;
+      height: 30px;
+      background: none;
+      border: 0;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .step button:hover {
+      background: rgba(255, 255, 255, .1);
+    }
+    .step button + button {
+      border-left: 1px solid rgba(255, 255, 255, .12);
+      color: #4DA3FF;
+    }
+
+    /* Form Controls */
+    input, select, textarea {
+      font: inherit;
+      color: #fff;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-top-color: rgba(255, 255, 255, .16);
+      border-radius: 14px;
+      padding: 9px 12px;
+      max-width: 100%;
+    }
+    input::placeholder, textarea::placeholder {
+      color: rgba(235, 235, 245, .38);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 0;
+      box-shadow: 0 0 0 3px rgba(10, 132, 255, .4);
+    }
+    input[type=checkbox] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .3);
+      background: none;
+      flex: none;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    input[type=checkbox]:checked {
+      background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat;
+      border-color: var(--blue);
+    }
+    button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+    button.b {
+      font: inherit;
+      font-weight: 600;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 99px;
+      padding: 9px 18px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px -6px rgba(10, 132, 255, .7), inset 0 1px 0 rgba(255, 255, 255, .35);
+      transition: transform .2s cubic-bezier(.2, .8, .2, 1), filter .15s;
+    }
+    button.b:hover {
+      filter: brightness(1.1);
+    }
+    button.b:active {
+      transform: scale(.96);
+    }
+    button.g2 {
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+    }
+
+    /* Segmented Controls & Layout Utilities */
+    .seg {
+      display: inline-flex;
+      gap: 2px;
+      background: rgba(255, 255, 255, .07);
+      padding: 3px;
+      border-radius: 99px;
+    }
+    .seg button.b {
+      background: none;
+      color: var(--mu);
+      box-shadow: none;
+      padding: 7px 12px;
+      font-weight: 500;
+    }
+    .seg button.b:not(.g2) {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(10, 132, 255, .5);
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--c, #8E8E93) 20%, transparent);
+      color: var(--c, rgba(235, 235, 245, .7));
+      border: 1px solid color-mix(in srgb, var(--c, #8E8E93) 25%, transparent);
+    }
+    .t {
+      margin-bottom: 10px;
+    }
+    .t0 {
+      margin: 0;
+    }
+    .done-txt {
+      text-decoration: line-through;
+      color: var(--mu);
+    }
+
+    /* Segmented Progress Bar & Legend */
+    .seg2 {
+      display: flex;
+      gap: 3px;
+      height: 12px;
+      margin: 14px 0;
+      border-radius: 99px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .08);
+    }
+    .seg2 i {
+      display: block;
+      min-width: 6px;
+      border-radius: 99px;
+    }
+    .leg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 13px;
+      color: var(--mu);
+    }
+
+    /* Counter Cards & Timetable Insertion Gaps */
+    .ctr {
+      position: relative;
+      min-height: 92px;
+    }
+    .ctr .step {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      margin: 0;
+      opacity: .85;
+    }
+    .ctr .step button {
+      width: 28px;
+      height: 22px;
+      font-size: 14px;
+    }
+    .ctr .n {
+      margin-top: 2px;
+    }
+    .ins {
+      height: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .ins button {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, .06);
+      color: rgba(255, 255, 255, .5);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .ins button:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* Modal Scrim & Frosted Sheet */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, .55);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .sheet {
+      width: min(460px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      background: rgba(44, 44, 48, .65);
+      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      backdrop-filter: blur(40px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-top-color: rgba(255, 255, 255, .25);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 30px 80px -10px rgba(0, 0, 0, .9);
+    }
+    .fld {
+      margin-bottom: 12px;
+    }
+    .fld label {
+      display: block;
+      font-size: 13px;
+      color: var(--mu);
+      margin-bottom: 4px;
+    }
+    .fld select, .fld input {
+      width: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+    @media (max-width: 700px) {
+      nav {
+        left: 50%;
+        top: auto;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        flex-direction: row;
+        border-radius: 30px;
+      }
+      main {
+        margin-left: 0;
+        padding: 20px 16px 110px;
+      }
+      h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Pill Navigation Dock -->
+  <nav>
+    <span class="logo">S</span>
+    <button data-a="tab" data-v="dash" title="Dashboard" aria-label="Dashboard">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+    </button>
+    <button data-a="tab" data-v="topics" title="Topics" aria-label="Topics">
+      <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="18" r=".8"/></svg>
+    </button>
+    <button data-a="tab" data-v="today" title="Today" aria-label="Today">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+    </button>
+    <button data-a="tab" data-v="tt" title="Timetable" aria-label="Timetable">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+    </button>
+    <button data-a="tab" data-v="biz" title="AnswerDesk" aria-label="AnswerDesk">
+      <svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="3"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13h18"/></svg>
+    </button>
+  </nav>
+
+  <main id="main"></main>
+  <div id="modal"></div>
+
+  <script>
+    // Core Study HQ & AnswerDesk Constants
+    const SUBJ = ['Biology', 'Mathematics', 'Business', 'History', 'English'];
+    const ST = ['Not started', 'Learning', 'Revised', 'Practising', 'Secure'];
+    const CF = ['Not assessed', 'Not clear', 'Partly clear', 'Mostly clear', 'Fully clear'];
+    const SK = ['Make.com', 'n8n', 'API integrations', 'Webhooks', 'AI assistants and prompts', 'Workflow design', 'Client communication'];
+    const PL = ['Not started', 'Basic', 'Working', 'Confident'];
+    const OS = ['Researched', 'Qualified', 'Contacted', 'Replied', 'Interested', 'Negotiating', 'Won', 'Lost'];
+    const IV = [1, 3, 7, 14, 30];
+
+    // Status & Subject Colors
+    const C = ['#8E8E93', '#0A84FF', '#FFD60A', '#BF5AF2', '#30D158'];
+    const SC = {
+      Biology: '#30D158',
+      Mathematics: '#0A84FF',
+      Business: '#FF9F0A',
+      History: '#BF5AF2',
+      English: '#FF375F'
+    };
+
+    // DOM & Date Helpers
+    const $ = s => document.querySelector(s);
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const td = () => {
+      const d = new Date();
+      return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    };
+    const add = (d, n) => {
+      const x = new Date(d);
+      x.setDate(x.getDate() + n);
+      return x.toISOString().slice(0, 10);
+    };
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const sel = (arr, v, a, id) => `<select data-c="${a}" data-id="${esc(id)}">${arr.map(o => `<option${o == v ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
+    const op = a => a.map(o => `<option>${o}</option>`).join('');
+    const g = id => S.topics.find(t => t.id == id);
+
+    // Format HH:MM into 12-hour AM/PM clock string
+    const t12 = t => {
+      if (!t || !t.includes(':')) return t || '';
+      const [hStr, mStr] = t.split(':');
+      const h = +hStr;
+      if (Number.isNaN(h)) return t;
+      return `${h % 12 || 12}:${mStr} ${h >= 12 ? 'PM' : 'AM'}`;
+    };
+
+    // Single-Word Weekly Schedule referencing AnswerDesk as "Research"
+    function seed() {
+      const R = {
+        1: ['Biology', 'Mathematics', 'Biology'],
+        2: ['Mathematics', 'History', 'English'],
+        3: ['Biology', 'Mathematics', 'Business'],
+        4: ['History', 'Biology', 'English'],
+        5: ['Mathematics', 'Biology', 'Review']
+      };
+      const o = {};
+      const W = d => [
+        ['07:00', '08:00', 'Wake'],
+        ['08:20', '09:00', 'Commute'],
+        ['09:00', '16:30', 'School'],
+        ['17:20', '18:35', R[d][0]],
+        ['18:45', '20:00', R[d][1]],
+        ['20:30', '21:30', 'Research'],
+        ['21:40', '22:22', R[d][2]],
+        ['22:22', '23:00', 'Unwind']
+      ];
+      for (let d = 1; d < 6; d++) o[d] = W(d);
+      o[6] = [
+        ['09:00', '11:00', 'Learn'],
+        ['11:15', '13:15', 'Build'],
+        ['14:00', '15:00', 'Debug'],
+        ['15:15', '15:45', 'Biology'],
+        ['16:00', '16:30', 'Mathematics']
+      ];
+      o[0] = [
+        ['09:00', '11:00', 'Research'],
+        ['11:15', '13:15', 'Demo'],
+        ['14:00', '15:00', 'Plan'],
+        ['15:15', '15:45', 'History'],
+        ['16:00', '16:30', 'Review']
+      ];
+      for (const d in o) {
+        o[d] = o[d].map(r => ({ id: uid(), s: r[0], e: r[1], a: r[2] }));
+      }
+      return o;
+    }
+
+    // Safe State Initialization & Persistence
+    let S = {
+      topics: [],
+      tt: seed(),
+      done: {},
+      custom: [],
+      pipe: [],
+      biz: { revenue: 0 },
+      skills: {}
+    };
+
+    try {
+      const raw = localStorage.getItem('shq_safe_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          S.topics = Array.isArray(parsed.topics) ? parsed.topics : [];
+          S.tt = parsed.tt && typeof parsed.tt === 'object' ? parsed.tt : seed();
+          S.done = parsed.done && typeof parsed.done === 'object' ? parsed.done : {};
+          S.custom = Array.isArray(parsed.custom) ? parsed.custom : [];
+          S.pipe = Array.isArray(parsed.pipe) ? parsed.pipe : [];
+          S.biz = parsed.biz && typeof parsed.biz === 'object' ? { revenue: 0, ...parsed.biz } : { revenue: 0 };
+          S.skills = parsed.skills && typeof parsed.skills === 'object' ? parsed.skills : {};
+        }
+      }
+      if (Object.values(S.tt).some(a => !Array.isArray(a) || a.some(r => !r || !r.s || (r.a && r.a.trim().includes(' '))))) {
+        S.tt = seed();
+      }
+    } catch (e) {
+      console.warn('State load fallback:', e);
+      S.tt = seed();
+    }
+
+    const save = () => {
+      try {
+        localStorage.setItem('shq_safe_v1', JSON.stringify(S));
+      } catch (e) {
+        console.warn('State save error:', e);
+      }
+    };
+
+    // UI State
+    let edit = false,
+        editToday = false,
+        editRev = false,
+        mod = null,
+        T = 'dash',
+        F = { q: '', sub: '', st: '' },
+        openId = null,
+        arm = null,
+        dow = new Date().getDay();
+
+    // Time Helpers & Timetable Sorter
+    const mm = t => {
+      if (!t || !t.includes(':')) return 0;
+      const [h, m] = t.split(':').map(Number);
+      return (Number.isFinite(h) ? h : 0) * 60 + (Number.isFinite(m) ? m : 0);
+    };
+    const hm = m => {
+      const clamped = Math.max(0, Math.min(1439, m));
+      return String(clamped / 60 | 0).padStart(2, '0') + ':' + String(clamped % 60).padStart(2, '0');
+    };
+    const srt = d => {
+      if (!Array.isArray(S.tt[d])) S.tt[d] = [];
+      return S.tt[d].sort((a, b) => (a.s || '99').localeCompare(b.s || '99'));
+    };
+
+    // Topic Modal Sheet
+    function modal() {
+      if (!mod) return '';
+      const f = (l, h) => `<div class="fld"><label>${l}</label>${h}</div>`;
+      if (mod == 'topic') {
+        return `<div class="scrim">
+          <div class="sheet">
+            <h1 style="font-size:24px;margin-bottom:14px">New topic</h1>
+            ${f('Subject', `<select id="ts">${op(SUBJ)}</select>`)}
+            ${f('Topic name', '<input id="tn" placeholder="e.g. Cell structure">')}
+            ${f('Origin', '<select id="to"><option>Grade 9 foundation</option><option>Grade 10 syllabus</option></select>')}
+            ${f('Difficulty', `<select id="tdf">${op(['Easy', 'Moderate', 'Difficult', 'Very difficult'])}</select>`)}
+            ${f('Previous understanding', `<select id="tu">${op(['Strong', 'Average', 'Weak', 'Never understood'])}</select>`)}
+            ${f('Status', `<select id="tst">${op(ST)}</select>`)}
+            <div class="row" style="justify-content:flex-end">
+              <button class="b g2" data-a="mod" data-v="">Cancel</button>
+              <button class="b" data-a="addt">Add topic</button>
+            </div>
+          </div>
+        </div>`;
+      }
+      return '';
+    }
+
+    // Spaced Repetition Revision Updater
+    function rev(t, m, sc) {
+      if (!t) return;
+      if (!Array.isArray(t.log)) t.log = [];
+      t.log.push({ d: td(), m, sc });
+      t.last = td();
+      t.next = add(td(), IV[Math.min(t.log.length - 1, 4)]);
+      if (t.st == 'Not started' || t.st == 'Learning') t.st = 'Revised';
+    }
+
+    // Error-Bounded Render Pipeline
+    function render() {
+      try {
+        const modalEl = $('#modal');
+        const mainEl = $('#main');
+        if (!modalEl || !mainEl) return;
+        modalEl.innerHTML = modal();
+        const views = { dash, topics, today, tt: ttab, biz };
+        const viewFn = views[T] || dash;
+        mainEl.innerHTML = viewFn();
+        document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v == T));
+      } catch (err) {
+        console.error('Render error boundary caught:', err);
+        const mainEl = $('#main');
+        if (mainEl) {
+          mainEl.innerHTML = `<div class="hero"><h1>Welcome to Study HQ</h1></div>
+            <div class="card t">
+              <b>Display recovery active</b>
+              <div class="mu" style="margin-top:4px">A rendering issue was intercepted safely. Click below to restore the view.</div>
+              <div class="row" style="margin-top:10px">
+                <button class="b" data-a="recover">Reload View</button>
+              </div>
+            </div>`;
+        }
+      }
+    }
+
+    // Dashboard View (Title "Welcome to Study HQ" with no date subtitle beneath it)
+    function dash() {
+      const n = S.topics.length;
+      const cnt = ST.map(s => S.topics.filter(t => t.st == s).length);
+      const d = td();
+      const due = S.topics.filter(t => t.next && t.next <= d).sort((a, b) => a.next > b.next ? 1 : -1);
+      const rows = Array.isArray(S.tt[new Date().getDay()]) ? S.tt[new Date().getDay()] : [];
+      const cu = S.custom.filter(c => c.date == d);
+      const all = rows.length + cu.length;
+      const dn = rows.filter(r => S.done[d + ':' + r.id]).length + cu.filter(c => S.done[d + ':' + c.id]).length;
+      const b = S.biz || { revenue: 0 };
+
+      return `<div class="hero"><h1>Welcome to Study HQ</h1></div>
+      <h2>Progress</h2>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><b>${n} topics</b><span class="mu">${cnt[4]} secure</span></div>
+        <div class="seg2">${n ? ST.map((s, i) => cnt[i] ? `<i style="flex:${cnt[i]};background:${C[i]}" title="${s}: ${cnt[i]}"></i>` : '').join('') : ''}</div>
+        <div class="leg">${ST.map((s, i) => `<span><i class="dot" style="background:${C[i]}"></i>${s} ${cnt[i]}</span>`).join('')}</div>
+      </div>
+
+      <h2>Subjects</h2>
+      <div class="g">
+        ${SUBJ.map(s => {
+          const l = S.topics.filter(t => t.sub == s);
+          const p = l.length ? Math.round(l.reduce((a, t) => a + ST.indexOf(t.st), 0) / (l.length * 4) * 100) : 0;
+          return `<div class="card sub" data-a="fsub" data-v="${s}" style="--c:${SC[s]}">
+            <svg class="ring" viewBox="0 0 64 64">
+              <circle class="rt" cx="32" cy="32" r="26"/>
+              <circle class="rf" cx="32" cy="32" r="26" style="stroke:${SC[s]};stroke-dasharray:${p * 1.634} 163.4;${p ? '' : 'opacity:0'}"/>
+              <text x="32" y="37" text-anchor="middle">${p}%</text>
+            </svg>
+            <div>
+              <b>${s}</b>
+              <div class="mu">${l.length} topics</div>
+              <div class="mu">${l.filter(t => t.st == 'Secure').length} secure</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <h2>Today</h2>
+      <div class="card row">Tasks completed: <b>${dn}/${all}</b><button class="b" data-a="tab" data-v="today">Open checklist</button></div>
+
+      <h2>Due for revision</h2>
+      ${due.length
+        ? due.map(t => `<div class="card t row">
+            <b>${esc(t.name)}</b>
+            <span class="pill" style="--c:${SC[t.sub]}">${t.sub}</span>
+            <span class="mu">due ${t.next}, ${t.conf}</span>
+            <button class="b" data-a="quick" data-id="${t.id}">Mark revised</button>
+          </div>`).join('')
+        : '<div class="mu">Nothing due. Log a revision session to schedule the next review.</div>'}
+
+      <h2>AnswerDesk</h2>
+      <div class="card">Prospects ${S.pipe.length} · Outreach ${b.outreach || 0} · Clients ${b.clients || 0} · Revenue $${b.revenue || 0}</div>`;
+    }
+
+    // Topic Tracker View
+    function topics() {
+      const l = S.topics.filter(t =>
+        (!F.sub || t.sub == F.sub) &&
+        (!F.st || t.st == F.st) &&
+        (!F.q || t.name.toLowerCase().includes(F.q.toLowerCase()))
+      );
+
+      return `<h1>Topic tracker</h1>
+      <div class="mu">Add the topics from your real syllabus. Status and confidence are tracked separately.</div>
+      <div class="row" style="margin:12px 0"><button class="b" data-a="mod" data-v="topic">+ New Topic</button></div>
+      <div class="row" style="margin:12px 0">
+        <input data-c="q" value="${esc(F.q)}" placeholder="Search topics">
+        <select data-c="fsub"><option value="">All subjects</option>${SUBJ.map(s => `<option${F.sub == s ? ' selected' : ''}>${s}</option>`).join('')}</select>
+        <select data-c="fst"><option value="">All statuses</option>${ST.map(s => `<option${F.st == s ? ' selected' : ''}>${s}</option>`).join('')}</select>
+      </div>
+      ${l.length ? l.map(t => `<div class="card t" style="border-left:5px solid ${C[ST.indexOf(t.st)]}">
+        <div class="row">
+          <b>${esc(t.name)}</b>
+          <span class="pill" style="--c:${SC[t.sub]}">${t.sub}</span>
+          <span class="pill" style="--c:${C[ST.indexOf(t.st)]}">${t.st}</span>
+          <span class="pill">${t.origin}</span>
+          <span class="pill">${t.diff}</span>
+          <span class="pill">${t.und}</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          ${sel(ST, t.st, 'st', t.id)}
+          ${sel(CF, t.conf, 'conf', t.id)}
+          <span class="mu">Sessions ${(t.log || []).length} · last ${t.last || 'none'} · next ${t.next || 'not set'}</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="b g2" data-a="openlog" data-id="${t.id}">Log revision</button>
+          <button class="b g2" data-a="delt" data-id="${t.id}">${arm == t.id ? 'Tap again to delete' : 'Delete'}</button>
+        </div>
+        ${openId == t.id ? `<div class="row" style="margin-top:8px">
+          <input id="lm" type="number" placeholder="Minutes" style="width:100px">
+          <input id="ls" type="number" placeholder="Score %" style="width:100px">
+          <button class="b" data-a="savelog" data-id="${t.id}">Save session</button>
+        </div>` : ''}
+        ${(t.log && t.log.length) ? `<div class="mu" style="margin-top:6px">${t.log.slice(-3).reverse().map(x => `${x.d}: ${x.m} min${x.sc != null ? ', ' + x.sc + '%' : ''}`).join(' | ')}</div>` : ''}
+      </div>`).join('') : '<div class="card mu">No topics yet. Add your first one above.</div>'}`;
+    }
+
+    // Today View (12-Hour Clock & Inline Editing)
+    function today() {
+      const d = td();
+      const todayDow = new Date().getDay();
+      const schedRows = Array.isArray(S.tt[todayDow]) ? S.tt[todayDow] : [];
+      const customRows = S.custom.filter(c => c.date == d);
+      const totalCount = schedRows.length + customRows.length;
+      const doneCount = schedRows.filter(r => S.done[d + ':' + r.id]).length + customRows.filter(c => S.done[d + ':' + c.id]).length;
+      const insTd = i => `<div class="ins"><button data-a="tdins" data-i="${i}" aria-label="Insert block here">+</button></div>`;
+
+      return `<div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <h1>Today</h1>
+          <div class="mu">${doneCount}/${totalCount} completed</div>
+        </div>
+        <button class="b g2" data-a="edttd">${editToday ? 'Done' : 'Edit'}</button>
+      </div>
+      <div class="bar"><i style="width:${totalCount ? doneCount / totalCount * 100 : 0}%"></i></div>
+
+      <div style="margin-top:14px">
+        ${editToday ? insTd(0) : ''}
+        ${schedRows.map((r, i) => {
+          const isDone = !!S.done[d + ':' + r.id];
+          if (editToday) {
+            return `<div class="card t0 row">
+              <input type="time" data-c="tdts" data-id="${r.id}" value="${esc(r.s || '')}">
+              <input type="time" data-c="tdte" data-id="${r.id}" value="${esc(r.e || '')}">
+              <input data-c="tdta" data-id="${r.id}" value="${esc(r.a || '')}" style="flex:1;min-width:130px">
+              <button class="b g2" data-a="tddelr" data-id="${r.id}" style="color:#FF453A">Remove</button>
+            </div>${insTd(i + 1)}`;
+          }
+          const timeLabel = r.s || r.e ? `${t12(r.s)}–${t12(r.e)}  ` : '';
+          return `<label class="card t row">
+            <input type="checkbox" data-c="chk" data-id="${r.id}"${isDone ? ' checked' : ''}>
+            <span class="${isDone ? 'done-txt' : ''}">${esc(timeLabel + (r.a || ''))}</span>
+          </label>`;
+        }).join('')}
+
+        ${customRows.map(c => {
+          const isDone = !!S.done[d + ':' + c.id];
+          if (editToday) {
+            return `<div class="card t row">
+              <input data-c="tdca" data-id="${c.id}" value="${esc(c.text)}" style="flex:1;min-width:160px">
+              <button class="b g2" data-a="delc" data-id="${c.id}" style="margin-left:auto">Remove</button>
+            </div>`;
+          }
+          return `<label class="card t row">
+            <input type="checkbox" data-c="chk" data-id="${c.id}"${isDone ? ' checked' : ''}>
+            <span class="${isDone ? 'done-txt' : ''}">${esc(c.text)}</span>
+            <button class="b g2" data-a="delc" data-id="${c.id}" style="margin-left:auto">Remove</button>
+          </label>`;
+        }).join('')}
+
+        ${(!schedRows.length && !customRows.length) ? '<div class="mu">No blocks today. Add one below.</div>' : ''}
+      </div>
+      <div class="row" style="margin-top:10px">
+        <input id="nt" placeholder="Add a task for today" style="flex:1">
+        <button class="b" data-a="addc">Add task</button>
+      </div>`;
+    }
+
+    // Weekly Timetable View
+    function ttab() {
+      const D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const rows = Array.isArray(S.tt[dow]) ? S.tt[dow] : [];
+      const ins = i => `<div class="ins"><button data-a="insr" data-i="${i}" aria-label="Insert block here">+</button></div>`;
+
+      return `<div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <h1>Timetable</h1>
+          <div class="mu">Blocks sort by start time.</div>
+        </div>
+        <button class="b g2" data-a="edt">${edit ? 'Done' : 'Edit'}</button>
+      </div>
+      <div class="row seg" style="margin:14px 0">
+        ${D.map((n, i) => `<button class="b${i == dow ? '' : ' g2'}" data-a="day" data-v="${i}">${n}</button>`).join('')}
+      </div>
+      ${ins(0)}
+      ${rows.map((r, i) => `<div class="card t0 row">
+        <input type="time" data-c="tts" data-id="${r.id}" value="${esc(r.s || '')}">
+        <input type="time" data-c="tte" data-id="${r.id}" value="${esc(r.e || '')}">
+        <input data-c="tta" data-id="${r.id}" value="${esc(r.a || '')}" style="flex:1;min-width:140px">
+        ${edit ? `<button class="b g2" data-a="up" data-id="${r.id}">↑</button>
+          <button class="b g2" data-a="dn" data-id="${r.id}">↓</button>
+          <button class="b g2" data-a="delr" data-id="${r.id}" style="color:#FF453A">Remove</button>` : ''}
+      </div>${ins(i + 1)}`).join('')}`;
+    }
+
+    // AnswerDesk View (Revenue counter card matches adjacent counter cards and starts at $0)
+    function biz() {
+      const b = S.biz || { revenue: 0 };
+      const ctr = [
+        ['outreach', 'Outreach sent'],
+        ['demos', 'Demos built'],
+        ['built', 'Automations built'],
+        ['practice', 'Practice calls done'],
+        ['clients', 'Clients won']
+      ];
+
+      return `<h1>AnswerDesk</h1>
+      <div class="mu">Earn first, collect testimonials, get referrals, launch the website later. Everything starts at zero.</div>
+
+      <h2>Counters</h2>
+      <div class="g">
+        ${ctr.map(([k, l]) => `<div class="card ctr">
+          <div class="step">
+            <button data-a="dec" data-v="${k}" aria-label="Decrease">−</button>
+            <button data-a="inc" data-v="${k}" aria-label="Increase">+</button>
+          </div>
+          <div class="n">${b[k] || 0}</div>
+          <div class="mu">${l}</div>
+        </div>`).join('')}
+        <div class="card ctr">
+          <div class="step">
+            <button data-a="revdec" aria-label="Decrease revenue">−</button>
+            <button data-a="revinc" aria-label="Increase revenue">+</button>
+          </div>
+          ${editRev
+            ? `<div class="n">$<input id="revin" data-c="rev" type="number" min="0" step="any" value="${b.revenue || 0}" style="width:92px;padding:2px 6px;font:inherit;font-size:24px;border-radius:10px"></div>`
+            : `<div class="n" data-a="revedit" title="Click to enter exact amount" style="cursor:pointer">$${b.revenue || 0}</div>`}
+          <div class="mu">Revenue (USD)</div>
+        </div>
+      </div>
+
+      <h2>Goals</h2>
+      <div class="card">
+        Conversations started: <b>${Math.min(b.outreach || 0, 30)}/30</b> (suggested 30-day target)
+        <div class="bar"><i style="width:${Math.min((b.outreach || 0) / 30 * 100, 100)}%"></i></div>
+        <div style="margin-top:14px">
+          Gmail warm-up days: <b>${b.warm || 0}/14</b> (2-3 real two-way emails a day)
+          <div class="bar"><i style="width:${Math.min((b.warm || 0) / 14 * 100, 100)}%"></i></div>
+          <div class="step">
+            <button data-a="dec" data-v="warm" aria-label="Decrease">−</button>
+            <button data-a="inc" data-v="warm" aria-label="Increase">+</button>
+          </div>
+        </div>
+      </div>
+
+      <h2>Prospect pipeline</h2>
+      <div class="card row">
+        <input id="pn" placeholder="Business name">
+        <input id="pi" placeholder="Industry">
+        <input id="pp" placeholder="Problem you found" style="flex:1">
+        <button class="b" data-a="addp">Add prospect</button>
+      </div>
+      <div style="margin-top:10px">
+        ${S.pipe.map(p => `<div class="card t">
+          <div class="row">
+            <b>${esc(p.name)}</b>
+            <span class="pill">${esc(p.ind)}</span>
+            <span class="mu">${esc(p.prob)}</span>
+          </div>
+          <div class="row" style="margin-top:8px">
+            ${sel(OS, p.st, 'pst', p.id)}
+            <input type="date" data-c="pfu" data-id="${p.id}" value="${esc(p.fu || '')}">
+            <button class="b g2" data-a="delp" data-id="${p.id}">${arm == p.id ? 'Tap again to delete' : 'Delete'}</button>
+          </div>
+        </div>`).join('') || '<div class="mu">No prospects yet.</div>'}
+      </div>
+
+      <h2>Skills</h2>
+      ${SK.map(k => `<div class="row t"><span style="flex:1">${k}</span>${sel(PL, S.skills[k] || PL[0], 'sk', k)}</div>`).join('')}`;
+    }
+
+    // Click Event Handling with Error Boundary
+    document.addEventListener('click', e => {
+      try {
+        if (e.target.classList && e.target.classList.contains('scrim')) {
+          mod = null;
+          render();
+          return;
+        }
+        const el = e.target.closest('[data-a]');
+        if (!el) return;
+
+        const a = el.dataset.a;
+        const v = el.dataset.v;
+        const id = el.dataset.id;
+        const v2 = s => {
+          const node = $(s);
+          return node ? node.value : '';
+        };
+
+        if (a == 'recover') {
+          render();
+          return;
+        }
+        if (a == 'tab') T = v;
+        else if (a == 'mod') mod = v || null;
+        else if (a == 'edt') edit = !edit;
+        else if (a == 'edttd') editToday = !editToday;
+        else if (a == 'fsub') { F.sub = v; T = 'topics'; }
+        else if (a == 'addt') {
+          const n = v2('#tn').trim();
+          if (!n) return;
+          mod = null;
+          S.topics.push({
+            id: uid(),
+            sub: v2('#ts'),
+            name: n,
+            origin: v2('#to'),
+            diff: v2('#tdf'),
+            und: v2('#tu'),
+            st: v2('#tst'),
+            conf: CF[0],
+            added: td(),
+            last: '',
+            next: '',
+            log: []
+          });
+        }
+        else if (a == 'delt') {
+          if (arm == id) {
+            S.topics = S.topics.filter(t => t.id != id);
+            arm = null;
+          } else arm = id;
+        }
+        else if (a == 'openlog') openId = openId == id ? null : id;
+        else if (a == 'savelog') {
+          const s = $('#ls') ? $('#ls').value : '';
+          const m = $('#lm') ? +$('#lm').value || 0 : 0;
+          rev(g(id), m, s === '' ? null : +s);
+          openId = null;
+        }
+        else if (a == 'quick') rev(g(id), 0, null);
+        else if (a == 'addc') {
+          const x = v2('#nt').trim();
+          if (!x) return;
+          S.custom.push({ id: uid(), date: td(), text: x });
+        }
+        else if (a == 'delc') S.custom = S.custom.filter(c => c.id != id);
+        else if (a == 'tdins') {
+          const todayDow = new Date().getDay();
+          const L = S.tt[todayDow] = Array.isArray(S.tt[todayDow]) ? S.tt[todayDow] : [];
+          const i = +el.dataset.i;
+          const p = L[i - 1], n = L[i];
+          const s0 = p ? mm(p.e) : n ? Math.max(0, mm(n.s) - 60) : 480;
+          let e0 = n ? mm(n.s) : s0 + 60;
+          if (e0 - s0 < 15) e0 = s0 + 30;
+          L.push({ id: uid(), s: hm(s0), e: hm(e0), a: 'Block' });
+          srt(todayDow);
+        }
+        else if (a == 'tddelr') {
+          const todayDow = new Date().getDay();
+          S.tt[todayDow] = (S.tt[todayDow] || []).filter(r => r.id != id);
+        }
+        else if (a == 'day') dow = +v;
+        else if (a == 'insr') {
+          const L = S.tt[dow] = Array.isArray(S.tt[dow]) ? S.tt[dow] : [];
+          const i = +el.dataset.i;
+          const p = L[i - 1], n = L[i];
+          const s0 = p ? mm(p.e) : n ? Math.max(0, mm(n.s) - 60) : 480;
+          let e0 = n ? mm(n.s) : s0 + 60;
+          if (e0 - s0 < 15) e0 = s0 + 30;
+          L.push({ id: uid(), s: hm(s0), e: hm(e0), a: 'Block' });
+          srt(dow);
+        }
+        else if (a == 'up' || a == 'dn') {
+          const L = S.tt[dow] || [];
+          const i = L.findIndex(r => r.id == id);
+          const j = a == 'up' ? i - 1 : i + 1;
+          if (j >= 0 && j < L.length) {
+            const A = L[i], B = L[j];
+            [A.s, B.s] = [B.s, A.s];
+            [A.e, B.e] = [B.e, A.e];
+            srt(dow);
+          }
+        }
+        else if (a == 'delr') S.tt[dow] = (S.tt[dow] || []).filter(r => r.id != id);
+        else if (a == 'inc' || a == 'dec') S.biz[v] = Math.max(0, (S.biz[v] || 0) + (a == 'inc' ? 1 : -1));
+        else if (a == 'revinc' || a == 'revdec') S.biz.revenue = Math.max(0, (S.biz.revenue || 0) + (a == 'revinc' ? 50 : -50));
+        else if (a == 'revedit') {
+          editRev = true;
+          render();
+          const inp = $('#revin');
+          if (inp) { inp.focus(); inp.select(); }
+          return;
+        }
+        else if (a == 'addp') {
+          const n = v2('#pn').trim();
+          if (!n) return;
+          S.pipe.push({ id: uid(), name: n, ind: v2('#pi'), prob: v2('#pp'), st: OS[0], fu: '' });
+        }
+        else if (a == 'delp') {
+          if (arm == id) {
+            S.pipe = S.pipe.filter(p => p.id != id);
+            arm = null;
+          } else arm = id;
+        }
+
+        if (a != 'delt' && a != 'delp') arm = null;
+        save();
+        render();
+      } catch (err) {
+        console.error('Click handler error:', err);
+      }
+    });
+
+    // Change Event Handling with Error Boundary
+    document.addEventListener('change', e => {
+      try {
+        const el = e.target;
+        const c = el.dataset.c;
+        if (!c) return;
+        const id = el.dataset.id;
+        const v = el.value;
+        const todayDow = new Date().getDay();
+
+        if (c == 'q') F.q = v;
+        else if (c == 'fsub') F.sub = v;
+        else if (c == 'fst') F.st = v;
+        else if (c == 'st') { const t = g(id); if (t) t.st = v; }
+        else if (c == 'conf') { const t = g(id); if (t) t.conf = v; }
+        else if (c == 'chk') {
+          const k = td() + ':' + id;
+          S.done[k] = !S.done[k];
+        }
+        else if (c == 'tdts' || c == 'tdte' || c == 'tdta') {
+          const row = (S.tt[todayDow] || []).find(r => r.id == id);
+          if (row) {
+            row[c == 'tdts' ? 's' : c == 'tdte' ? 'e' : 'a'] = v;
+            if (c == 'tdta') { save(); return; }
+            srt(todayDow);
+          }
+        }
+        else if (c == 'tdca') {
+          const item = S.custom.find(x => x.id == id);
+          if (item) { item.text = v; save(); return; }
+        }
+        else if (c == 'tts' || c == 'tte' || c == 'tta') {
+          const row = (S.tt[dow] || []).find(r => r.id == id);
+          if (row) {
+            row[c == 'tts' ? 's' : c == 'tte' ? 'e' : 'a'] = v;
+            if (c == 'tta') { save(); return; }
+            srt(dow);
+          }
+        }
+        else if (c == 'pst') { const p = S.pipe.find(x => x.id == id); if (p) p.st = v; }
+        else if (c == 'pfu') { const p = S.pipe.find(x => x.id == id); if (p) p.fu = v; }
+        else if (c == 'sk') S.skills[id] = v;
+        else if (c == 'rev') { S.biz.revenue = Math.max(0, +v || 0); editRev = false; }
+
+        save();
+        render();
+      } catch (err) {
+        console.error('Change handler error:', err);
+      }
+    });
+
+    // Keyboard & Focus Handling for Inline Revenue Input
+    document.addEventListener('keydown', e => {
+      try {
+        if (e.target && e.target.id == 'revin') {
+          if (e.key == 'Enter') e.target.blur();
+          else if (e.key == 'Escape') { editRev = false; render(); }
+        }
+      } catch (err) {
+        console.error('Keydown handler error:', err);
+      }
+    });
+
+    document.addEventListener('focusout', e => {
+      try {
+        if (e.target && e.target.id == 'revin') {
+          S.biz.revenue = Math.max(0, +e.target.value || 0);
+          editRev = false;
+          save();
+          render();
+        }
+      } catch (err) {
+        console.error('Focusout handler error:', err);
+      }
+    });
+
+    // Global Window Error Guard
+    window.addEventListener('error', event => {
+      console.error('Uncaught error:', event.error || event.message);
+    });
+
+    addEventListener('pagehide', save);
+    try { navigator.storage.persist(); } catch (e) {}
+    render();
+  </script>
+</body>
+</html>
